@@ -14,7 +14,7 @@ exports.createTrip = async (req, res) => {
     if (vehicleError) return res.status(400).json({ error: vehicleError.message });
 
     // 2. Check availability
-    if (!vehicle.isAvailable) {
+    if (!vehicle.isavailable) {
       return res.status(400).json({ error: 'Vehicle not available' });
     }
 
@@ -111,11 +111,11 @@ exports.endTrip = async (req, res) => {
       .eq('id', trip.vehicle_id)
       .single();
 
-    const tripCost = trip.distance_km * vehicle.rate_per_km;
+    const tripcost = trip.distance_km * vehicle.rate_per_km;
 
     const { data, error } = await supabase
       .from('trips')
-      .update({ isCompleted: true, tripCost })
+      .update({ iscompleted: true, tripcost })
       .eq('id', tripId);
 
     await supabase.from('vehicles').update({ isAvailable: true }).eq('id', trip.vehicle_id);
